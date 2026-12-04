@@ -108,13 +108,32 @@ PopupFrame {
                     required property int index
                     required property var modelData
                     readonly property Notification notif: modelData
-                    contentItem: Text {
-                        text: notif?.body ?? ''
-                        font.family: Theme.fontFamily
-                        font.weight: Font.Medium
-                        color: Theme.text
-                        verticalAlignment: Text.AlignVCenter
-                        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                    readonly property string summary: notif?.summary.trim() ?? ''
+                    readonly property string body: notif?.body.trim() ?? ''
+
+                    contentItem: ColumnLayout {
+                        spacing: 2
+
+                        Text {
+                            Layout.fillWidth: true
+                            visible: text.length > 0
+                            text: notifText.summary
+                            textFormat: Text.PlainText
+                            font.family: Theme.fontFamily
+                            font.bold: true
+                            color: Theme.text
+                            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            visible: text.length > 0 && text !== notifText.summary
+                            text: notifText.body
+                            font.family: Theme.fontFamily
+                            font.weight: Font.Medium
+                            color: Theme.text
+                            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                        }
                     }
 
                     background: Rectangle {

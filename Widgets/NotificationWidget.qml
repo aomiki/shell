@@ -53,7 +53,9 @@ Item {
         Text {
             height: content.height
             maximumLineCount: 1
-            text: notifWidget.current?.body ?? ''
+            readonly property string summary: notifWidget.current?.summary.trim() ?? ''
+            textFormat: summary ? Text.PlainText : Text.AutoText
+            text: summary || notifWidget.current?.body.trim() || notifWidget.current?.appName || ''
             font.family: Theme.fontFamily
             font.weight: Font.Medium
             color: Theme.text
